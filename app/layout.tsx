@@ -4,6 +4,9 @@ import "./global.css";
 export const metadata: Metadata = {
   title: "Cognosutra — Decoding Business Chaos Into Clarity",
   description: "Data intelligence studio — Market Insight, Pricing Intelligence, Demand Forecasting, Mobility Analysis.",
+  icons: {
+    icon: "/favicon.ico",
+  },
 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

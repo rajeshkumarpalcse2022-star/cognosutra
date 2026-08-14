@@ -5,7 +5,7 @@ import { FiMail, FiPhone, FiLinkedin } from "react-icons/fi";
 import Image from "next/image";
 
 // Asset Imports
-import logo from "../public/logo.png";
+import logo from "../public/logo.jpeg";
 import factory_floor from "../public/Factory floor, precise machinery, assembly line.jpg";
 import freight_coridor from "../public/logistics transportation.jpg";
 import rabbit from "../public/rabbit helps the tortoise in the racetrack ( the non traditional thinking where they are not compete in the marathon, rather cooperating).jpg";
@@ -341,6 +341,7 @@ export default function Home() {
   const [activeId, setActiveId] = useState("home");
   const videoRef = useRef<HTMLVideoElement>(null);
   const [weather, setWeather] = useState<any>(null);
+  const [showEmail, setShowEmail] = useState(false);
 
   useEffect(() => {
     const ids = ["home", "about", "team", "offerings", "contact"];
@@ -468,7 +469,7 @@ export default function Home() {
       {/* NAVBAR */}
       <nav id="navbar" className={scrolled ? "scrolled" : ""}>
         <button className="nav-logo" onClick={() => go("home")}>
-          <Image src={logo} alt="logo" height={70} width={70} />
+          <Image src={logo} alt="logo" height={70} width={70} style={{ borderRadius: "50%" }} />
         </button>
         <div className="nav-right">
         
@@ -488,7 +489,7 @@ export default function Home() {
       <div id="drawer" className={drawerOpen ? "open" : ""}>
         <div className="drawer-header">
           <button className="nav-logo" onClick={() => go("home")}>
-            <Image src={logo} alt="logo" height={42} width={42} />
+            <Image src={logo} alt="logo" height={42} width={42} style={{ borderRadius: "50%" }} />
           </button>
         </div>
         <ul className="drawer-links">
@@ -525,7 +526,6 @@ export default function Home() {
 {/* HERO SECTION */}
 <section 
   id="home" 
-  className="relative h-screen min-h-[100dvh] flex flex-col justify-between overflow-hidden p-0"
 >
   <video
     ref={videoRef}
@@ -559,26 +559,25 @@ export default function Home() {
   />
 
   {/* Content */}
-{/* Content */}
-<div className="hero-content my-auto pt-12 md:pt-0" style={{ textAlign: "center", display: "flex", justifyContent: "center", position: "relative", zIndex: 2 }}>
-  <h1 className="hero-title txt-reveal mt-10 md:mt-0" style={{ fontSize: "clamp(2.2rem, 5vw, 4.5rem)", textAlign: "center" }}>
-    Decoding business
+<div className="hero-content my-auto" style={{ marginTop: "auto", marginBottom: "auto" }}>
+  <h1 className="hero-title txt-reveal" style={{ textAlign: "center" }}>
+    Decoding Business
     <br />
-    chaos into clarity
+    Chaos Into Clarity
   </h1>
 </div>
 
   {/* Cloud Info */}
-  <div className="hero-cloud">
-    <span style={{ fontSize: "1.4rem" }}>☁️</span>
+  <div className="hero-cloud" style={{ left: "50%", right: "auto", transform: "translateX(-50%)", textAlign: "center" }}>
+    <span style={{ fontSize: "1.4rem", verticalAlign: "middle", lineHeight: 1 }}>☁️</span>
     {weather && (
-      <div className="flex items-center gap-2">
-        <span>{Math.round(weather.main?.temp)}°C </span>
-        <span> {weather?.weather?.[0]?.main || "Clear"}</span>
+      <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+        <span>{Math.round(weather.main?.temp)}°C</span>
+        <span>{weather?.weather?.[0]?.main || "Clear"}</span>
       </div>
     )}
-    <span>{time}</span>
-    <span>{date}</span>
+    <span style={{ marginLeft: "4px" }}>{time}</span>
+    <span style={{ marginLeft: "4px" }}>{date}</span>
   </div>
 
   {/* Explore Button */}
@@ -656,15 +655,15 @@ export default function Home() {
             <Image src={factory_floor} alt="Precision factory" fill style={{ objectFit: "cover" }} />
           </div>
           <div className="right-col">
-            <div className="right-text">
-              <span className="slide-up" style={{ display: "block", fontFamily: "var(--fM)", fontSize: ".7rem", color: "var(--ac)", letterSpacing: ".12em", opacity: 0.6, marginBottom: ".5rem" }}>
+            <div className="right-text disciplined-text">
+              <span className="slide-up disciplined-num">
                 01
               </span>
               <h3 className="txt-reveal" style={{ fontFamily: "var(--fD)", fontSize: "clamp(1.8rem,3vw,2.8rem)", fontWeight: 200, letterSpacing: "-.02em", marginBottom: ".8rem" }}>
                 DISCIPLINED
               </h3>
-              <p className="slide-up" style={{ color: "var(--t2)", fontSize: "1.1rem", lineHeight: 1.8, maxWidth: 400 }}>
-                Structure without rigidity. Every step measured, nothing wasted.
+              <p className="slide-up disciplined-desc">
+                Structure without rigidity. Every step measured,<br />nothing wasted.
               </p>
             </div>
             <div className="right-img img-zoom-hover">
@@ -676,50 +675,54 @@ export default function Home() {
 <div className="val-agility">
   
 <div
-  className="agility-strip-top"
+  className="agility-strip-top agility-consumer-strip"
   style={{
     display: "flex",
+    flexDirection: "column",
     alignItems: "center",
-    justifyContent: "space-between",
+    justifyContent: "center",
+    textAlign: "center",
+    gap: "0.3rem",
+    padding: "1.2rem 3rem",
+    background: "#000",
   }}
 >
-  <div>
-    <span
-      className="slide-up"
-      style={{
-        display: "block",
-        fontFamily: "var(--fM)",
-        fontSize: ".7rem",
-        color: "var(--ac)",
-        letterSpacing: ".12em",
-        opacity: 0.6,
-        marginBottom: ".5rem",
-      }}
-    >
-      02
-    </span>
-
-    <p
-      className="slide-up"
-      style={{
-        color: "var(--t2)",
-        fontSize: "1.1rem",
-        margin: 0,
-      }}
-    >
-      We put people first. Every insight and decision begins with understanding our clients.
-    </p>
-  </div>
-
-  <h3
-    className="txt-reveal"
-    style={{
-      margin: 0,
-      textAlign: "right",
-    }}
-  >
-    Consumer Centric
-  </h3>
+    <div className="consumer-left">
+      <p
+        className="slide-up"
+        style={{
+          color: "var(--t2)",
+          fontSize: "1.1rem",
+          margin: 0,
+        }}
+      >
+        We put people first. Every insight and decision begins with understanding our clients.
+      </p>
+    </div>
+    <div className="consumer-right">
+      <span
+        className="slide-up"
+        style={{
+          display: "block",
+          fontFamily: "var(--fM)",
+          fontSize: ".7rem",
+          color: "var(--ac)",
+          letterSpacing: ".12em",
+          opacity: 0.6,
+          marginBottom: ".5rem",
+        }}
+      >
+        02
+      </span>
+      <h3
+        className="txt-reveal"
+        style={{
+          margin: 0,
+        }}
+      >
+        CONSUMER CENTRIC
+      </h3>
+    </div>
 </div>
   {/* Image Container */}
   <div className="agility-full-img img-zoom-hover">
@@ -727,36 +730,38 @@ export default function Home() {
   </div>
 
   {/* BOTTOM STRIP */}
-<div className="agility-strip-top">
+<div className="agility-strip-top pragmatic-strip" style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", gap: "0.3rem", padding: "1.2rem 3rem", background: "#000" }}>
 
-  <div>
-    <span
-      className="slide-up"
-      style={{
-        display: "block",
-        fontFamily: "var(--fM)",
-        fontSize: ".7rem",
-        color: "var(--ac)",
-        letterSpacing: ".12em",
-        opacity: 0.6,
-        marginBottom: ".5rem",
-      }}
-    >
-      03
-    </span>
+    <div className="pragmatic-left">
+      <span
+        className="slide-up"
+        style={{
+          display: "block",
+          fontFamily: "var(--fM)",
+          fontSize: ".7rem",
+          color: "var(--ac)",
+          letterSpacing: ".12em",
+          opacity: 0.6,
+          marginBottom: ".5rem",
+        }}
+      >
+        03
+      </span>
+      <h3 className="txt-reveal" style={{ margin: 0 }}>PRAGMATIC</h3>
+    </div>
 
-    <h3 className="txt-reveal">PRAGMATIC</h3>
-  </div>
-
-  <p
-    className="slide-up"
-    style={{
-      color: "var(--t2)",
-      fontSize: "1.1rem",
-    }}
-  >
-    We optimize for decisions you can actually execute.
-  </p>
+    <div className="pragmatic-right">
+      <p
+        className="slide-up"
+        style={{
+          color: "var(--t2)",
+          fontSize: "1.1rem",
+          margin: 0,
+        }}
+      >
+        We optimize for decisions you can actually execute.
+      </p>
+    </div>
 
 </div>
 </div>
@@ -764,50 +769,55 @@ export default function Home() {
           <Image src={girl} alt="Consumer centric" fill style={{ objectFit: "cover" }} />
         </div>
   <div
-  className="agility-strip-top"
+  className="agility-strip-top agility-strip"
   style={{
     display: "flex",
+    flexDirection: "column",
     alignItems: "center",
-    justifyContent: "space-between",
+    justifyContent: "center",
+    textAlign: "center",
+    gap: "0.3rem",
+    padding: "1.2rem 3rem",
+    background: "#000",
   }}
 >
-  <div>
-    <span
-      className="slide-up"
-      style={{
-        display: "block",
-        fontFamily: "var(--fM)",
-        fontSize: ".7rem",
-        color: "var(--ac)",
-        letterSpacing: ".12em",
-        opacity: 0.6,
-        marginBottom: ".5rem",
-      }}
-    >
-      04
-    </span>
+    <div className="agility-left">
+      <span
+        className="slide-up"
+        style={{
+          display: "block",
+          fontFamily: "var(--fM)",
+          fontSize: ".7rem",
+          color: "var(--ac)",
+          letterSpacing: ".12em",
+          opacity: 0.6,
+          marginBottom: ".5rem",
+        }}
+      >
+        04
+      </span>
+      <h3
+        className="txt-reveal"
+        style={{
+          margin: 0,
+        }}
+      >
+        AGILITY
+      </h3>
+    </div>
 
-    <p
-      className="slide-up"
-      style={{
-        color: "var(--t2)",
-        fontSize: "1.1rem",
-        margin: 0,
-      }}
-    >
-      Responsive, iterative approach. We adjust course when conditions shift.
-    </p>
-  </div>
-
-  <h3
-    className="txt-reveal"
-    style={{
-      margin: 0,
-      textAlign: "right",
-    }}
-  >
-    AGILITY
-  </h3>
+    <div className="agility-right">
+      <p
+        className="slide-up"
+        style={{
+          color: "var(--t2)",
+          fontSize: "1.1rem",
+          margin: 0,
+        }}
+      >
+        Responsive, iterative approach. We adjust course when conditions shift.
+      </p>
+    </div>
 </div>
 
         <div className="motto-banner">
@@ -866,7 +876,7 @@ export default function Home() {
           <div className="premium-inner" style={{ position: "relative", zIndex: 2 }}>
          
             <h2 className="txt-reveal">Premium Solutions !!</h2>
-            <p className="slide-up" style={{ color: "var(--t2)", fontSize: "1rem" }}>
+            <p className="slide-up" style={{ color: "#ffffff", fontSize: "1rem" }}>
               We also offer advanced, customizable offers, but those deserve a proper conversation first.
             </p>
             <a href="#contact" className="coffee-btn fade-scale" onClick={e => { e.preventDefault(); go("contact"); }}>
@@ -912,23 +922,35 @@ export default function Home() {
               Drop by, call us, or just send a message.
             </p>
             <div className="contact-card-grid">
-              <a href="mailto:hello@cognosutra.com" className="social-contact-card">
+              <div
+                className="social-contact-card"
+                style={{ cursor: "pointer" }}
+                onClick={() => setShowEmail((v) => !v)}
+              >
                 <div className="icon-box">
                   <FiMail className="card-icon" />
                 </div>
                 <span className="card-label">EMAIL</span>
-              </a>
+              </div>
 
-              <a href="tel:+910000000000" className="social-contact-card">
+              {showEmail && (
+                <div className="email-reveal">
+                  <a href="mailto:banerjeesanket2024@gmail.com">
+                    banerjeesanket2024@gmail.com
+                  </a>
+                </div>
+              )}
+
+              <a href="tel:+919433543610" className="social-contact-card">
                 <div className="icon-box">
                   <FiPhone className="card-icon" />
                 </div>
                 <span className="card-label">CALL US</span>
               </a>
 
-              <a href="https://linkedin.com/company/cognosutra" target="_blank" rel="noopener noreferrer" className="social-contact-card">
-                <div className="icon-box" style={{ backgroundColor: "rgba(10, 22, 38, 0.6)", border: "1px solid rgba(0, 229, 255, 0.4)", boxShadow: "none" }}>
-                  <FiLinkedin className="card-icon" style={{ color: "#00e5ff" }} />
+              <a href="https://www.linkedin.com/in/sanket-banerjee-mba-b30851140" target="_blank" rel="noopener noreferrer" className="social-contact-card">
+                <div className="icon-box">
+                  <FiLinkedin className="card-icon" />
                 </div>
                 <span className="card-label">LINKEDIN</span>
               </a>
